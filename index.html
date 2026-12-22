@@ -383,4 +383,52 @@ show();jump(location.hash.slice(1));
  film.addEventListener('pause',()=>button.textContent='▶  Resume film');
  film.addEventListener('ended',()=>button.textContent='▶  Replay film');
 })();
-</script><script>document.querySelectorAll('.inline-film').forEach(function(box){box.querySelector('button').addEventListener('click',function(){if(box.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.video+'?autoplay=1';f.title='Original source video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.querySelector('.film-player').appendChild(f);this.hidden=true;box.querySelector('.film-note').textContent='If playback is unavailable, use the original source link below.';});});</script></body></html>
+</script><script>document.querySelectorAll('.inline-film').forEach(function(box){box.querySelector('button').addEventListener('click',function(){if(box.querySelector('iframe'))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+box.dataset.video+'?autoplay=1';f.title='Original source video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.querySelector('.film-player').appendChild(f);this.hidden=true;box.querySelector('.film-note').textContent='If playback is unavailable, use the original source link below.';});});</script><script>
+(()=>{
+ if(!['nooway.org','www.nooway.org'].includes(location.hostname)||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+ const path=location.pathname==='/index.html'?'/':location.pathname;
+ const send=(name)=>{
+  try{
+   const result=window.umami?.track(p=>{
+    const out={website:p.website,hostname:location.hostname,url:path,title:document.title,language:p.language,screen:p.screen,referrer:''};
+    if(document.referrer){const r=new URL(document.referrer);if(/^https?:$/.test(r.protocol))out.referrer=r.origin+'/'}
+    if(name)out.name=name;
+    return out;
+   });
+   result?.catch?.(()=>{});
+  }catch{}
+ };
+ const tag=document.createElement('script');
+ tag.dataset.websiteId='79aea4a5-8585-4a78-834f-8ee324030a57';
+ tag.dataset.domains='nooway.org,www.nooway.org';
+ tag.dataset.autoTrack='false';
+ tag.referrerPolicy='no-referrer';
+ tag.src='https://cloud.umami.is/script.js';
+ tag.onload=()=>{
+  send();
+  const once=new Set();
+  function track(action,piece){
+   const label='NOOWAY '+(piece?action+' '+piece.id:action);
+   if(!once.has(label)){once.add(label);send(label)}
+  }
+  const pieces=document.querySelectorAll('.piece');
+  const frames=window.IntersectionObserver && new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(e.isIntersecting && e.intersectionRatio>=0.5){const el=e.target;if(el.closest('.piece'))track('View',el.closest('.piece'));frames.unobserve(el)}
+  }),{threshold:0.5});
+  for(const piece of pieces){
+   if(piece.matches('details')){
+    const view=()=>{if(piece.open)track('Open',piece)};
+    piece.addEventListener('toggle',view);view();
+   }else frames?.observe(piece.querySelector('h2'));
+   piece.querySelectorAll('.response details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open)track(['Hint','Analysis','Verdict'][i],piece)}));
+   piece.querySelector('.share')?.addEventListener('click',()=>track('Share click',piece));
+   piece.querySelector('video')?.addEventListener('playing',()=>track('Play',piece));
+   piece.querySelector('.play')?.addEventListener('click',()=>track('Video link',piece));
+   piece.querySelectorAll('.control button').forEach(b=>b.addEventListener('click',()=>track('Interact',piece)));
+  }
+  document.addEventListener('hs-sent',e=>send(e.target.closest('.piece')?'NOOWAY Reply '+e.target.closest('.piece').id:e.target.closest('article#bus-stop')?'Wisdom reply bus-stop':'Tip sent'));
+ };
+ document.head.appendChild(tag);
+})();
+</script>
+</body></html>
