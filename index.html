@@ -302,7 +302,7 @@ let r=100,gap=18*t/5;disk(320,140,r,line);label('Earth',320,145);arc(320,140,r+g
 }
 const bar=document.querySelector('.tools'),input=bar.querySelector('input'),items=[...document.querySelectorAll('.piece')];
 bar.hidden=false;
-const preview=true; // editorial draft: submissions disabled
+const preview=!['https://nooway.org','https://www.nooway.org'].includes(location.origin);
 const statusLine=document.querySelector('#investigate [role=status]'),pages=document.querySelector('#pages');
 const texts=items.map((el,j)=>[keywords[j]||'',el.querySelector(':scope>summary')?.textContent,el.querySelector('.pieceintro').textContent,el.dataset.title].join(' ').toLowerCase());
 let page=0;
@@ -348,7 +348,7 @@ for(const item of items){
  if(preview){msg.textContent=[vote,take].filter(Boolean).join(' · ');return}
  submit.disabled=true;txt.readOnly=true;choices.forEach(b=>b.disabled=true);msg.textContent='Sending…';
  try{
- const res=await fetch('https://formspree.io/f/mdezzkjw',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'Noway! — Your Two Cents',selection:item.dataset.title,source_url:'https://nooway.org/#'+item.id,reality_guess:vote,note:take})});
+ const res=await fetch('https://formspree.io/f/mdezzkjw',{method:'POST',signal:globalThis.AbortSignal?.timeout?.(20000),headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({category:'NOOWAY! — Your Two Cents',selection:item.dataset.title,source_url:'https://nooway.org/#'+item.id,reality_guess:vote,note:take})});
  if(!res.ok)throw Error();
 g.dispatchEvent(new Event('hs-sent',{bubbles:true}));
  msg.textContent='Thank you. Your impression was sent for review.';submit.textContent='Sent';
