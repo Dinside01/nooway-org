@@ -147,7 +147,7 @@ button[aria-current=page],button.random{color:#0e1925;background:var(--sky)}
 #roll .options button,#roll .control button{min-height:44px}
 #roll .options button[aria-pressed=true]{background:#ffd282;color:#101c2b}
 #roll .pieceintro strong{color:#fff}
-</style><style>.domino-board{display:grid;grid-template-columns:repeat(8,1fr);max-width:440px;gap:2px;margin:1rem auto}.domino-board button{aspect-ratio:1;min-width:0;padding:0;border:1px solid #666;border-radius:0;font-weight:bold;color:#111}.domino-board .dark{background:#52687a;color:white}.domino-board .light{background:#f4efe3}.domino-board .missing{visibility:hidden}.domino-board .selected{outline:3px solid #e78a22;z-index:1}.domino-board .covered{background:#9cddb8;color:#143c2a}.domino-proof[hidden]{display:none}</style><style>.source-media{margin:1rem 0;padding:.8rem 1rem;border:1px solid #b8c9bd;border-radius:.5rem;background:#f4f8f4}.source-media a{font-weight:700}.source-media .credit{margin:.35rem 0 0;font-size:.85rem}</style><style>.inline-film{margin:1rem 0}.film-load{cursor:pointer;padding:.65rem 1rem;border:1px solid #41675a;border-radius:.5rem;background:#41675a;color:white;font:inherit}.film-note{display:block;font-size:.85rem;margin:.4rem 0}.film-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:.5rem}.film-player:empty{display:none}</style></head>
+</style><style>.domino-board{display:grid;grid-template-columns:repeat(8,1fr);max-width:440px;gap:2px;margin:1rem auto}.domino-board button{aspect-ratio:1;min-width:0;padding:0;border:1px solid #666;border-radius:0;font-weight:bold;color:#111}.domino-board .dark{background:#52687a;color:white}.domino-board .light{background:#f4efe3}.domino-board .missing{visibility:hidden}.domino-board .selected{outline:3px solid #e78a22;z-index:1}.domino-board .covered{background:#9cddb8;color:#143c2a}.domino-proof[hidden]{display:none}</style><style>.source-media{margin:1rem 0;padding:.8rem 1rem;border:1px solid #b8c9bd;border-radius:.5rem;background:#f4f8f4}.source-media a{font-weight:700}.source-media .credit{margin:.35rem 0 0;font-size:.85rem}</style><style>.inline-film{margin:1rem 0}.film-load{cursor:pointer;padding:.65rem 1rem;border:1px solid #41675a;border-radius:.5rem;background:#41675a;color:white;font:inherit}.film-note{display:block;font-size:.85rem;margin:.4rem 0}.film-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:.5rem}.film-player:empty{display:none}</style><style>#halo-word{display:block;background:none;border:none;padding:0;width:min(320px,94%);margin:-20px auto 20px;line-height:0}#halo-word svg{display:block;width:100%}#halo-word:focus-visible{outline:2px solid #80d5fa;outline-offset:6px}#halo-word:disabled{cursor:default;opacity:1}</style></head>
 <body id="top">
 <header><nav class="wrap"><a class="logo" href="index.html">NOOWAY.ORG</a><div class="links"><a href="#investigate">Is it real?</a><a href="how-to-use.html">How to Use</a><a href="#standard">Our Standard</a><a href="about.html">About</a></div></nav></header>
 <main>
@@ -176,7 +176,31 @@ button[aria-current=page],button.random{color:#0e1925;background:var(--sky)}
 <div class="row"><h3>Advertising</h3><p>Our standards apply to advertising too. We’ll identify paid placements clearly. No sponsor gets to buy a story label or an exception to these rules.</p></div>
 </section>
 </div>
-<div class="end"><h2>A little mischief in the name.</h2><p>Something almost holy in the way we treat people.</p></div>
+<div class="end"><button id="halo-word" type="button" aria-label="Replay animation. The second O in NOOWAY becomes a golden halo over the O in NOWAY, followed by the service mark." title="Replay animation">
+<svg viewBox="0 0 660 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="#f7f9fc">
+<defs>
+<linearGradient id="nw-gold" x1="0" y1="0" x2="0.3" y2="1">
+<stop stop-color="#f7b532"/><stop offset=".28" stop-color="#fff3ab"/><stop offset=".56" stop-color="#ffcf4a"/><stop offset=".83" stop-color="#efa11a"/><stop offset="1" stop-color="#ffe481"/>
+</linearGradient>
+<filter id="nw-light" x="-70%" y="-180%" width="240%" height="460%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g id="nw-no" transform="translate(52 0)">
+<path d="M12 188V98H36L74 150V98H98V188H75L36 135V188Z"/>
+<circle cx="157" cy="143" r="35" fill="none" stroke="#f7f9fc" stroke-width="24"/>
+</g>
+<g id="nw-way" transform="translate(-52 0)">
+<path fill-rule="evenodd" d="M314 98H340L353 154L369 98H391L407 154L420 98H446L420 188H395L380 136L365 188H340Z M433 188L469 98H498L534 188H507L501 172H466L460 188Z M473 153H494L483.5 124Z M516 98H545L565 132L585 98H613L577 155V188H552V155Z M621 98H648L645 156H624Z"/>
+<circle cx="634.5" cy="176.5" r="13"/>
+</g>
+<g id="nw-ring" transform="translate(209 66) rotate(-12)" fill="none">
+<ellipse rx="49" ry="11" stroke="#ffc443" stroke-width="8" filter="url(#nw-light)" opacity=".48"/>
+<ellipse rx="49" ry="11" stroke="#70e4ad" stroke-width="7" opacity="0"/>
+<ellipse rx="49" ry="11" stroke="url(#nw-gold)" stroke-width="7"/>
+<path d="M-32 -26 Q-30 -12 -19 -9 Q-30 -7 -32 6 Q-34 -7 -45 -9 Q-34 -11 -32 -26" fill="#fffbe2" opacity="0"/>
+</g><g id="nw-sm" fill="none" stroke="#f7f9fc" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M619 94 C615 90 606 91 606 96 C606 102 620 99 620 106 C620 112 610 113 605 109 M627 111 V92 L636 105 L645 92 V111"/>
+</g></svg></button>
+<h2>A little mischief in the name.</h2><p>Something almost holy in the way we treat people.</p></div>
 </main>
 <footer><div class="wrap"><a class="logo" href="index.html">NOOWAY.ORG</a><a href="https://holyshyte.com/about.html#tips-credits">Tips and credits</a><a href="https://holyshyte.com/about.html#privacy">Privacy</a> <a href="#top">Back to top ↑</a></div><a href="about.html#are-we-real" style="display:block;text-align:center;padding:18px 15px 28px;color:#a8dff8;font:italic 19px/1.45 Georgia,serif">Even if we are fake, let us at least be honest.</a></footer>
 <script>const keywords=['rope climbing armless athlete gym feet legs woman','air wind tunnel cylinder flight','dots wheel motion animation','water drops fountain','ocean submarine','liquid ink spikes','coin photo penny','diary books library','glass teardrop','pavement street chalk'];
@@ -429,6 +453,43 @@ show();jump(location.hash.slice(1));
   document.addEventListener('hs-sent',e=>send(e.target.closest('.piece')?'NOOWAY Reply '+e.target.closest('.piece').id:e.target.closest('article#bus-stop')?'Wisdom reply bus-stop':'Tip sent'));
  };
  document.head.appendChild(tag);
+})();
+</script>
+<script>
+(()=>{
+ const btn=document.getElementById('halo-word'),no=btn.querySelector('#nw-no'),way=btn.querySelector('#nw-way'),ring=btn.querySelector('#nw-ring'),[light,mint,gold,star]=ring.children;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame,observer;
+ function draw(ms){
+  const ease=(a,b)=>{let t=Math.max(0,Math.min(1,(ms-a)/(b-a)));return t*t*(3-2*t)};
+  const lift=ease(650,1850),slide=ease(1100,2190),close=ease(1250,2180),tilt=ease(840,1950),shine=ease(700,1390),settle=ease(1820,2370);
+  const attr=(el,name,v)=>el.setAttribute(name,v);
+  attr(no,'transform','translate('+52*close+' 0)');
+  attr(way,'transform','translate('+-52*close+' 0)');
+  attr(ring,'transform','translate('+(261-52*slide)+' '+(143-95*lift+18*settle)+') rotate('+(-16*tilt+4*settle)+')');
+  for(const e of [light,mint,gold]){
+   attr(e,'rx',35+14*tilt);attr(e,'ry',35-24*tilt);attr(e,'stroke-width',24-17*tilt);
+  }
+  attr(light,'opacity',shine*(.48+.32*(1-settle)));attr(mint,'opacity',1-shine);attr(gold,'opacity',shine);
+  attr(btn.querySelector('#nw-sm'),'opacity',ease(2430,2900));
+  attr(star,'opacity',ease(2120,2360)*(1-ease(2360,2900)));
+ }
+ function play(){
+  if(motion.matches)return;
+  observer?.disconnect();cancelAnimationFrame(frame);
+  let start=performance.now();
+  function tick(now){draw(now-start);if(now-start<2950)frame=requestAnimationFrame(tick)}
+  tick(start);
+ }
+ function setup(){
+  observer?.disconnect();cancelAnimationFrame(frame);btn.disabled=motion.matches;btn.title=motion.matches?'NOWAY!':'Replay animation';
+  btn.setAttribute('aria-label',motion.matches?'NOWAY!℠ with a golden halo over the O':'Replay animation. The second O in NOOWAY becomes a golden halo over the O in NOWAY, followed by the service mark.');
+  if(motion.matches){draw(3000);return}
+  draw(0);
+  if(!window.IntersectionObserver){play();return}
+  observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.intersectionRatio>=.65))play()},{threshold:.65});observer.observe(btn);
+ }
+ btn.addEventListener('click',play);motion.addEventListener?.('change',setup);setup();
 })();
 </script>
 </body></html>
